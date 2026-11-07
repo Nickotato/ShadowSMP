@@ -180,7 +180,7 @@ object PlayerManager {
         val hasDragonEgg = player.inventory.contains(Material.DRAGON_EGG)
 
         if (hasDragonEgg) {
-            newMaxHp += 10.0
+            newMaxHp += 20.0
         }
 
         maxHpAttr.baseValue = newMaxHp

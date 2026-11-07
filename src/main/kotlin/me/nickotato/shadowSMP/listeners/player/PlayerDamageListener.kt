@@ -21,6 +21,10 @@ class PlayerDamageListener: Listener {
         val data = PlayerManager.getPlayerData(player)
         val damager = event.damager
 
+        if (damager is Player && !event.isCancelled && event.finalDamage > 0) {
+            AbilityManager.markPlayerDamaged(player.uniqueId)
+        }
+
         if (AbilityManager.invulnerablePlayers.contains(player.uniqueId)) {
             event.isCancelled = true
             if (damager !is Player) return
@@ -30,7 +34,7 @@ class PlayerDamageListener: Listener {
         if (data.ghost == Ghost.JINN) {
             if (Random.nextDouble() <= 0.10) {
                 event.isCancelled = true
-                player.world.playSound(player.location, Sound.BLOCK_ANVIL_LAND, 1f, 1f)
+                player.world.playSound(player.location, Sound.BLOCK_ANVIL_LAND, 0.5f, 1f)
             }
         }
 
@@ -63,6 +67,7 @@ class PlayerDamageListener: Listener {
         if (player !is  Player) return
         val data = PlayerManager.getPlayerData(player)
 
+
         if (data.ghost == Ghost.IGNIS) {
             if (
                 event.cause == EntityDamageEvent.DamageCause.FIRE ||
@@ -81,5 +86,6 @@ class PlayerDamageListener: Listener {
                 event.isCancelled = true
             }
         }
+
     }
 }

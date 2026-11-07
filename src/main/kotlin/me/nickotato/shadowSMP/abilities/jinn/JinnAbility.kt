@@ -19,7 +19,7 @@ class JinnAbility : Ability(90) {
 
     companion object {
         const val CHARGE_TICKS = 20 * 3
-        const val RANGE = 15.0
+        const val RANGE = 8.0
         const val DAMAGE_PER_ENTITY = 2.0
     }
 

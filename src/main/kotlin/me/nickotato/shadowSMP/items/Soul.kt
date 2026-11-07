@@ -9,7 +9,7 @@ object Soul {
     fun create(): ItemStack {
         val item = ItemUtils.setItemType(ItemStack(Material.ENCHANTED_BOOK, 1), "soul")
         val meta = item.itemMeta ?: return item
-        meta.setMaxStackSize(1)
+        meta.setMaxStackSize(64)
 
         meta.displayName(Component.text("§dSoul"))
         meta.lore(mutableListOf<Component>(Component.text("§7Use to get +1 soul")))

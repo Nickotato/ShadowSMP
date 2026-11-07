@@ -14,6 +14,10 @@ object AbilityManager {
     val sprigganAbilityPlayers = mutableSetOf<UUID>()
     val sprigganUltimatePlayers = mutableSetOf<UUID>()
 
+    val lastDamageTime = mutableMapOf<UUID, Long>()
+
+    private const val DAMAGE_LOCKOUT = 2 * 60 * 1000L
+
 
     fun beginTrackingLocations() {
         object : BukkitRunnable() {
@@ -25,5 +29,21 @@ object AbilityManager {
                 }
             }
         }.runTaskTimer(ShadowSMP.instance, 20L, 20L )
+    }
+
+
+    fun markPlayerDamaged(player: UUID) {
+        lastDamageTime[player] = System.currentTimeMillis()
+    }
+
+    fun wasRecentlyDamaged(player: UUID): Boolean {
+        val lastDamage = lastDamageTime[player] ?: return false
+        return System.currentTimeMillis() - lastDamage < DAMAGE_LOCKOUT
+    }
+
+    fun getDamageLockoutRemaining(player: UUID): Long {
+        val lastDamage = lastDamageTime[player] ?: return 0L
+        return (DAMAGE_LOCKOUT - (System.currentTimeMillis() - lastDamage))
+            .coerceAtLeast(0L)
     }
 }

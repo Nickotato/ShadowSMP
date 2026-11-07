@@ -12,7 +12,6 @@ object EntityUtils {
         EntityType.GHAST,
         EntityType.CAT,
         EntityType.OCELOT,
-        EntityType.ARMOR_STAND,
     )
     fun isOnGround(entity: Entity): Boolean {
         return entity.location.block.getRelative(BlockFace.DOWN).type.isSolid

@@ -43,8 +43,7 @@ class SprigganListener: Listener {
         1f
     )
 
-    // Apply your custom damage
-        event.damage *= 1.5
+        event.damage *= 2.0
 
     val direction = target.location.toVector()
         .subtract(attacker.location.toVector())
@@ -212,10 +211,10 @@ class SprigganListener: Listener {
         val current = launchDisabledUntil[uuid] ?: 0L
 
         if (System.currentTimeMillis() >= current) {
-            player.sendActionBar(Component.text("Your leap was disabled for 5 seconds!"))
+            player.sendActionBar(Component.text("Your leap was disabled for 30 seconds!"))
         }
 
-        launchDisabledUntil[uuid] = System.currentTimeMillis() + 5000
+        launchDisabledUntil[uuid] = System.currentTimeMillis() + 30000
         canLaunch.remove(uuid)
     }
 }

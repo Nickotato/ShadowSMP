@@ -3,8 +3,10 @@ package me.nickotato.shadowSMP.abilities.revenant
 import me.nickotato.shadowSMP.ShadowSMP
 import me.nickotato.shadowSMP.abilities.Ability
 import me.nickotato.shadowSMP.abilitycontext.AbilityContext
+import me.nickotato.shadowSMP.manager.AbilityManager
 import org.bukkit.Color
 import org.bukkit.Particle
+import org.bukkit.entity.Player
 import org.bukkit.scheduler.BukkitRunnable
 import org.bukkit.util.Vector
 import kotlin.math.cos
@@ -15,6 +17,26 @@ class RevenantUltimate : Ability(240) {
     override fun execute(context: AbilityContext) {
         val plugin = ShadowSMP.instance
         val loc = context.location.clone()
+
+        if (AbilityManager.wasRecentlyDamaged(context.caster.uniqueId)) {
+            val remaining = AbilityManager.getDamageLockoutRemaining(
+                context.caster.uniqueId
+            )
+
+            val seconds = (remaining / 1000L) + 1
+
+            context.caster.sendMessage(
+                "§cIn Combat: You cannot use Revenant Ultimate for another §f${seconds}s§c."
+            )
+
+
+            val caster = context.caster
+            if (caster is Player) {
+                resetCooldown(caster)
+            }
+            return
+        }
+
 
         object : BukkitRunnable() {
             var tick = 0

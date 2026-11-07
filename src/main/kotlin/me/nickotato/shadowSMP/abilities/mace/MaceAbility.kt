@@ -14,7 +14,7 @@ object MaceAbility: Ability(15) {
         context.world.playSound(context.location, Sound.ENTITY_PLAYER_BURP, 1.0f, 1.5f)
 
         val direction = context.location.direction.clone().normalize()
-        val dashDistance = 5.0
+        val dashDistance = 1.0
         val velocity = direction.multiply(dashDistance / 0.5)
         velocity.y = 0.3
         context.caster.velocity = velocity

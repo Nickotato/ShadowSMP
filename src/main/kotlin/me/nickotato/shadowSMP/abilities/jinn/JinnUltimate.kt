@@ -116,7 +116,7 @@ class JinnUltimate : Ability(120) {
                         entity.velocity = direction.normalize().multiply(0.1)
                     } else {
                         entity.velocity = direction.normalize().multiply(1.5)
-                        entity.damage(0.14, context.caster)
+                        entity.damage(5.0, context.caster)
                     }
                 }
 

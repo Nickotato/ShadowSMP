@@ -17,6 +17,8 @@ object HauntedDice {
             )
         )
 
+        meta.setMaxStackSize(12);
+
         val cmd = meta.customModelDataComponent
 
         cmd.strings = listOf("haunted_dice")
@@ -24,7 +26,9 @@ object HauntedDice {
 
         item.itemMeta = meta
 
-        return ItemUtils.makeUnique(ItemUtils.addRelicLore(item))
+        return ItemUtils.addRelicLore((item))
+
+//        return ItemUtils.makeUnique(ItemUtils.addRelicLore(item))
 
     }
 }
