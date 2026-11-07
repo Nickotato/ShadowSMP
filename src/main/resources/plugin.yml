@@ -1,5 +1,5 @@
 name: ShadowSMP
-version: '1.4.2'
+version: '1.4.3'
 main: me.nickotato.shadowSMP.ShadowSMP
 api-version: '1.21'
 commands:
@@ -53,3 +53,7 @@ commands:
   test_ability:
     description: "Used to test the abilities independently of a player caster"
     permission: ShadowSMP.test_ability
+  ability_toggle:
+    description: "Toggle ability shortcuts"
+    usage: "/ability_toggle"
+    permission: ""

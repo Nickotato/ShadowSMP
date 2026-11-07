@@ -44,6 +44,7 @@ class ShadowSMP : JavaPlugin() {
         server.pluginManager.registerEvents(PlayerDataChangeListener(), this)
         server.pluginManager.registerEvents(AbilityReadyListener(), this)
         server.pluginManager.registerEvents(SprigganListener(), this)
+        server.pluginManager.registerEvents(AbilityShortcutListener(), this)
 
         getCommand("ability")?.setExecutor(AbilityCommand())
         getCommand("give_charms")?.setExecutor(GiveCharmsCommand())
@@ -61,6 +62,7 @@ class ShadowSMP : JavaPlugin() {
         getCommand("ghost")?.setExecutor(GhostCommand())
         getCommand("config")?.setExecutor(ConfigCommand())
         getCommand("test_ability")?.setExecutor(TestAbilityCommand())
+        getCommand("ability_toggle")?.setExecutor(AbilityToggleCommand())
 
         ItemManager.register(ItemManager.CustomItemInfo("upgrader", indestructible = true))
         ItemManager.register(ItemManager.CustomItemInfo("haunted_dice", indestructible = true))
