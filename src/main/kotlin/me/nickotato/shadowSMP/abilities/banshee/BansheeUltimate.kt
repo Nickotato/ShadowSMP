@@ -31,7 +31,7 @@ class BansheeUltimate: Ability(60) {
         val world = context.world
         val center = context.location.clone().add(0.0, 1.0, 0.0)
 
-        val radius = 3.0
+        val radius = 5.0
         val density = 250
         val blackDust = Particle.DustOptions(Color.fromRGB(71, 24, 24), 2f)
         val grayDust = Particle.DustOptions(Color.fromRGB(186, 181, 181), 2f)

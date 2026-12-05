@@ -1,5 +1,6 @@
 package me.nickotato.shadowSMP
 
+import me.nickotato.shadowSMP.abilities.usurper.UsurperPassive
 import me.nickotato.shadowSMP.commands.*
 import me.nickotato.shadowSMP.data.PlayerDataStorage
 import me.nickotato.shadowSMP.data.SettingsDataStorage
@@ -45,6 +46,7 @@ class ShadowSMP : JavaPlugin() {
         server.pluginManager.registerEvents(AbilityReadyListener(), this)
         server.pluginManager.registerEvents(SprigganListener(), this)
         server.pluginManager.registerEvents(AbilityShortcutListener(), this)
+        server.pluginManager.registerEvents(UsurperPassive(), this)
 
         getCommand("ability")?.setExecutor(AbilityCommand())
         getCommand("give_charms")?.setExecutor(GiveCharmsCommand())

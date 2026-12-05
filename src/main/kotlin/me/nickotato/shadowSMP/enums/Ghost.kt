@@ -31,10 +31,12 @@ import me.nickotato.shadowSMP.abilities.spriggan.SprigganAbility
 import me.nickotato.shadowSMP.abilities.spriggan.SprigganUltimate
 import me.nickotato.shadowSMP.abilities.titan.TitanAbility
 import me.nickotato.shadowSMP.abilities.titan.TitanUltimate
+import me.nickotato.shadowSMP.abilities.usurper.UsurperAbility
+import me.nickotato.shadowSMP.abilities.usurper.UsurperUltimate
 
 enum class Ghost(val ability: Ability, val ultimate: Ability) {
     REVENANT(RevenantAbility(), RevenantUltimate()),
-    BANSHEE(BansheeAbility(), BansheeUltimate()),
+    BANSHEE(BansheeUltimate(), BansheeAbility()), // Swapped since they fit better this way.
     GOLEM(GolemAbility(), GolemUltimate()),
     ARACHNID(ArachnidAbility(), ArachnidUltimate()),
     ONI(OniAbility(), OniUltimate()), //Event
@@ -47,12 +49,17 @@ enum class Ghost(val ability: Ability, val ultimate: Ability) {
     CHRONOMANCER(ChronomancerAbility(), ChronomancerUltimate()),
     GOD(GodAbility(), GodUltimate()),
     DEOGEN(DeogenAbility(), DeogenUltimate()),
-
     SPRIGGAN(SprigganAbility(), SprigganUltimate()),
+    USURPER(UsurperAbility(), UsurperUltimate()),
 
 //    ARCHITECH()
 }
 // NEED TO CHECK FOR PLAYERS LEAVING THE GAME WITH SPECIAL EFFECTS / ABILITIES. Like Spectator or Invincibility.
+
+//    Usurper
+//    Passive: Deal increased damage to players whose abilities are currently on cooldown.
+//    Ability: Disable all abilities for 20 seconds in a 10 block radius, 2 minute cooldown.
+//    Ultimate: Copy another person's ability for 2 minutes (5 minute cooldown).
 
 //    Blight
 //    Passive: Immune to poison and wither

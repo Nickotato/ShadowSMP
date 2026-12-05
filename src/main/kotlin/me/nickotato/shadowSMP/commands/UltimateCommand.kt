@@ -1,5 +1,7 @@
 package me.nickotato.shadowSMP.commands
 
+import me.nickotato.shadowSMP.abilities.usurper.UsurperCopyManager
+import me.nickotato.shadowSMP.abilities.usurper.UsurperSuppression
 import me.nickotato.shadowSMP.config.Settings
 import me.nickotato.shadowSMP.enums.AbilityType
 import me.nickotato.shadowSMP.manager.PlayerManager
@@ -30,7 +32,20 @@ class UltimateCommand: CommandExecutor {
             return true
         }
 
-        playerData.ghost.ultimate.activate(player, AbilityType.ULTIMATE)
+        if (UsurperSuppression.isSuppressed(player)) {
+            sender.sendMessage("§cThe Usurper disabled your ghost.")
+            return true
+        }
+
+        val copiedAbility = UsurperCopyManager.getUltimateAbility(player)
+
+        if (copiedAbility != null) {
+            copiedAbility.activate(player, AbilityType.ULTIMATE)
+        } else {
+            playerData.ghost.ultimate.activate(player, AbilityType.ULTIMATE)
+        }
+
+//        playerData.ghost.ultimate.activate(player, AbilityType.ULTIMATE)
 
         return true
     }

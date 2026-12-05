@@ -1,5 +1,7 @@
 package me.nickotato.shadowSMP.commands
 
+import me.nickotato.shadowSMP.abilities.usurper.UsurperCopyManager
+import me.nickotato.shadowSMP.abilities.usurper.UsurperSuppression
 import me.nickotato.shadowSMP.config.Settings
 import me.nickotato.shadowSMP.data.PlayerData
 import me.nickotato.shadowSMP.enums.AbilityType
@@ -38,7 +40,20 @@ class AbilityCommand: CommandExecutor {
 //            return true
         }
 
-        ghost.ability.activate(sender, AbilityType.NORMAL)
+        if (UsurperSuppression.isSuppressed(sender)) {
+            sender.sendMessage("§cThe Usurper disabled your ghost.")
+            return true
+        }
+
+        val copiedAbility = UsurperCopyManager.getNormalAbility(sender)
+
+        if (copiedAbility != null) {
+            copiedAbility.activate(sender, AbilityType.NORMAL)
+        } else {
+            ghost.ability.activate(sender, AbilityType.NORMAL)
+        }
+
+//        ghost.ability.activate(sender, AbilityType.NORMAL)
 
         return true
     }
