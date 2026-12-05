@@ -10,5 +10,7 @@ data class PlayerData(
     var souls: Int,
     var isUpgraded: Boolean,
     var ghost: Ghost,
-    var charm: Charm?
+    var charm: Charm?,
+
+    var stolenGhost: Ghost?
 )

@@ -26,6 +26,9 @@ object PlayerDataStorage {
         config.set("charm", data.charm?.name)
         config.set("souls", data.souls)
         config.set("isUpgraded", data.isUpgraded)
+        config.set("stolenGhost", data.stolenGhost?.name)
+
+        print("Stolen Ghost:" + data.stolenGhost?.name)
 
         config.save(file)
     }
@@ -44,8 +47,12 @@ object PlayerDataStorage {
         val charm = if (charmName != null) Charm.valueOf(charmName) else null
         val souls = config.getInt("souls", 0)
         val isUpgraded = config.getBoolean("isUpgraded")
+        val stolenGhostName = config.getString("stolenGhost")
+        val stolenGhost = stolenGhostName?.let {
+            runCatching {Ghost.valueOf(it)}.getOrNull()
+        }
 
-        return PlayerData(uuid, name, souls, isUpgraded, ghost, charm)
+        return PlayerData(uuid, name, souls, isUpgraded, ghost, charm, stolenGhost)
     }
 
     fun saveAll() {

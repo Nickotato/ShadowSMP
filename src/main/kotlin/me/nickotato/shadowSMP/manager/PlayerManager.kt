@@ -31,6 +31,7 @@ object PlayerManager {
             false,
             getRandomGhost(player),
             null,
+            null,
         )
     }
 
@@ -96,6 +97,7 @@ object PlayerManager {
             isUpgraded = false,
             ghost = Ghost.REVENANT,
             charm = null,
+            null,
         )
 
         playerData.souls = -3

@@ -4,6 +4,7 @@ import me.nickotato.shadowSMP.abilities.usurper.UsurperCopyManager
 import me.nickotato.shadowSMP.abilities.usurper.UsurperSuppression
 import me.nickotato.shadowSMP.config.Settings
 import me.nickotato.shadowSMP.enums.AbilityType
+import me.nickotato.shadowSMP.enums.Ghost
 import me.nickotato.shadowSMP.manager.PlayerManager
 import me.nickotato.shadowSMP.utils.CommandUtils
 import org.bukkit.command.Command
@@ -15,7 +16,7 @@ class UltimateCommand: CommandExecutor {
         val player = CommandUtils.requirePlayer(sender) ?: return false
         val playerData = PlayerManager.getPlayerData(player)
 
-        if (!playerData.isUpgraded && Settings.upgradersNeeded) {
+        if (!playerData.isUpgraded && Settings.upgradersNeeded && playerData.ghost != Ghost.USURPER) {
             player.sendMessage("§cYou need to upgrade your ghost to use this ability.")
             return false
         }

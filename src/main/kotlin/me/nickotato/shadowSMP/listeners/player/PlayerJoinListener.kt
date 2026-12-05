@@ -1,5 +1,7 @@
 package me.nickotato.shadowSMP.listeners.player
 
+import me.nickotato.shadowSMP.abilities.usurper.UsurperCopyManager
+import me.nickotato.shadowSMP.config.Settings
 import me.nickotato.shadowSMP.data.PlayerData
 import me.nickotato.shadowSMP.data.PlayerDataStorage
 import me.nickotato.shadowSMP.enums.Ghost
@@ -23,6 +25,7 @@ class PlayerJoinListener: Listener {
             0,
             false,
             PlayerManager.getRandomGhost(player),
+            null,
             null,
         )
 
@@ -50,6 +53,11 @@ class PlayerJoinListener: Listener {
 //        if (player.gameMode == GameMode.SPECTATOR) {
 //            player.gameMode = GameMode.SURVIVAL
 //        }
+
+        if (data.stolenGhost != null &&
+            Settings.isEventGhost(data.stolenGhost!!)) {
+                UsurperCopyManager.clear(player)
+            }
 
         if (AbilityManager.invulnerablePlayers.contains(player.uniqueId)) {
             AbilityManager.invulnerablePlayers.remove(player.uniqueId)

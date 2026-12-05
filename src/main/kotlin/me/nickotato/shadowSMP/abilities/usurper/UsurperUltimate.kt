@@ -36,6 +36,7 @@ class UsurperUltimate: Ability(300) {
             ghost.ability,
             ghost.ultimate,
             ghostName,
+            ghost
         )
 
         caster.world.playSound(

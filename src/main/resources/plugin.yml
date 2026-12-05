@@ -1,5 +1,5 @@
 name: ShadowSMP
-version: '1.4.4'
+version: '1.4.5'
 main: me.nickotato.shadowSMP.ShadowSMP
 api-version: '1.21'
 commands:
@@ -57,3 +57,6 @@ commands:
     description: "Toggle ability shortcuts"
     usage: "/ability_toggle"
     permission: ""
+  usurper:
+    description: "Manage your stolen ghost abilities"
+    usage: "/usurper <what|remove>"

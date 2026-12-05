@@ -1,5 +1,6 @@
 package me.nickotato.shadowSMP
 
+import me.nickotato.shadowSMP.abilities.usurper.UsurperCommand
 import me.nickotato.shadowSMP.abilities.usurper.UsurperPassive
 import me.nickotato.shadowSMP.commands.*
 import me.nickotato.shadowSMP.data.PlayerDataStorage
@@ -67,6 +68,7 @@ class ShadowSMP : JavaPlugin() {
         getCommand("config")?.setExecutor(ConfigCommand())
         getCommand("test_ability")?.setExecutor(TestAbilityCommand())
         getCommand("ability_toggle")?.setExecutor(AbilityToggleCommand())
+        getCommand("usurper")?.setExecutor(UsurperCommand())
 
         ItemManager.register(ItemManager.CustomItemInfo("upgrader", indestructible = true))
         ItemManager.register(ItemManager.CustomItemInfo("haunted_dice", indestructible = true))
