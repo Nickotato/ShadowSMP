@@ -4,32 +4,60 @@ import me.nickotato.shadowSMP.ShadowSMP
 import me.nickotato.shadowSMP.abilities.Ability
 import me.nickotato.shadowSMP.abilitycontext.AbilityContext
 import me.nickotato.shadowSMP.abilitycontext.PlayerAbilityContext
-import org.bukkit.GameMode
-import org.bukkit.Particle
+import org.bukkit.inventory.EquipmentSlot
+import org.bukkit.inventory.ItemStack
+import org.bukkit.potion.PotionEffect
+import org.bukkit.potion.PotionEffectType
 import org.bukkit.scheduler.BukkitRunnable
 
 class SpiritUltimate: Ability(90) {
     override fun execute(context: AbilityContext) {
         if (context !is PlayerAbilityContext) return
+
         val player = context.player
-        val originalGm = player.gameMode
 
-        player.gameMode = GameMode.SPECTATOR
+        player.addPotionEffect(
+            PotionEffect(
+                PotionEffectType.INVISIBILITY,
+                20 * 30,
+                0,
+                false,
+                false,
+                false
+            )
+        )
 
-        object : BukkitRunnable(){
-            override fun run() {
-                player.gameMode = originalGm
+        for (viewer in player.world.players) {
+            if (viewer == player) continue
+
+            for (slot in EquipmentSlot.entries) {
+                viewer.sendEquipmentChange(
+                    player,
+                    slot,
+                    ItemStack.empty()
+                )
             }
-        }.runTaskLater(ShadowSMP.instance, 20 * 20)
+        }
 
-        object : BukkitRunnable(){
+        object : BukkitRunnable() {
+            var ticks = 0
+
             override fun run() {
-                if (player.gameMode != GameMode.SPECTATOR) {
+                if (!player.isOnline || ticks >= 20 * 30) {
                     cancel()
                     return
                 }
 
-                player.world.spawnParticle(Particle.GLOW, player.location.clone().add(0.0, 2.0, 0.0), 10, 0.0, 0.0, 0.0)
+//                player.world.spawnParticle(
+//                    Particle.GLOW,
+//                    player.location.clone().add(0.0, 2.0, 0.0),
+//                    3,
+//                    0.2,
+//                    0.3,
+//                    0.2
+//                )
+
+                ticks++
             }
         }.runTaskTimer(ShadowSMP.instance, 0L, 1L)
     }

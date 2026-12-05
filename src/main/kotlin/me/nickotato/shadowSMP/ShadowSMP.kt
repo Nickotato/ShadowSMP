@@ -5,6 +5,7 @@ import me.nickotato.shadowSMP.commands.*
 import me.nickotato.shadowSMP.data.PlayerDataStorage
 import me.nickotato.shadowSMP.data.SettingsDataStorage
 import me.nickotato.shadowSMP.listeners.entity.*
+import me.nickotato.shadowSMP.listeners.ghost.SpiritListener
 import me.nickotato.shadowSMP.listeners.ghost.SprigganListener
 import me.nickotato.shadowSMP.listeners.item.*
 import me.nickotato.shadowSMP.listeners.player.*
@@ -47,6 +48,7 @@ class ShadowSMP : JavaPlugin() {
         server.pluginManager.registerEvents(SprigganListener(), this)
         server.pluginManager.registerEvents(AbilityShortcutListener(), this)
         server.pluginManager.registerEvents(UsurperPassive(), this)
+        server.pluginManager.registerEvents(SpiritListener(), this)
 
         getCommand("ability")?.setExecutor(AbilityCommand())
         getCommand("give_charms")?.setExecutor(GiveCharmsCommand())

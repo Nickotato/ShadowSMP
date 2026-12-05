@@ -47,9 +47,9 @@ class PlayerJoinListener: Listener {
         PlayerDataStorage.savePlayerData(data)
         PlayerManager.players.remove(player.uniqueId)
 
-        if (player.gameMode == GameMode.SPECTATOR) {
-            player.gameMode = GameMode.SURVIVAL
-        }
+//        if (player.gameMode == GameMode.SPECTATOR) {
+//            player.gameMode = GameMode.SURVIVAL
+//        }
 
         if (AbilityManager.invulnerablePlayers.contains(player.uniqueId)) {
             AbilityManager.invulnerablePlayers.remove(player.uniqueId)
