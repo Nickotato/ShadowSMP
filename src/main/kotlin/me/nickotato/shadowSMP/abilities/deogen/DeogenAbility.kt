@@ -52,7 +52,7 @@ class DeogenAbility: Ability(120) {
 
         val direction = context.location.direction.normalize()
 
-        val multiplyValue = 1.1
+        val multiplyValue = 1.05
         object : BukkitRunnable() {
             var ticks = 0
             override fun run() {
