@@ -40,7 +40,7 @@ class UltimateCommand: CommandExecutor {
 
         val copiedAbility = UsurperCopyManager.getUltimateAbility(player)
 
-        if (copiedAbility != null) {
+        if (copiedAbility != null && playerData.ghost == Ghost.USURPER) {
             copiedAbility.activate(player, AbilityType.ULTIMATE)
         } else {
             playerData.ghost.ultimate.activate(player, AbilityType.ULTIMATE)

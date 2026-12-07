@@ -123,6 +123,7 @@ object PlayerManager {
         val excludedGhosts = mutableSetOf<Ghost>()
 
         currentData?.ghost?.let { excludedGhosts.add(it) }
+        excludedGhosts.add(Ghost.USURPER)
 
 
         val availableGhosts = Ghost.entries.filter { ghost ->

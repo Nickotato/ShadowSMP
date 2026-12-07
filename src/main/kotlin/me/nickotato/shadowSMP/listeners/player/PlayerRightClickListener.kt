@@ -55,6 +55,10 @@ class PlayerRightClickListener: Listener {
             }
             "haunted_dice" -> {
                 val oldGhost = playerData.ghost
+                if (oldGhost == Ghost.USURPER) {
+                    player.sendMessage("§4You cannot change your fate...")
+                    return
+                }
                 PlayerManager.changeToRandomGhost(player)
                 if (playerData.ghost != oldGhost) {
                     player.sendMessage("§aYour new ghost is §d${playerData.ghost.name}")

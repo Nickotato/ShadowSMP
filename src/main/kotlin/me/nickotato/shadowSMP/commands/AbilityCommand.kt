@@ -47,7 +47,7 @@ class AbilityCommand: CommandExecutor {
 
         val copiedAbility = UsurperCopyManager.getNormalAbility(sender)
 
-        if (copiedAbility != null) {
+        if (copiedAbility != null && ghost == Ghost.USURPER) {
             copiedAbility.activate(sender, AbilityType.NORMAL)
         } else {
             ghost.ability.activate(sender, AbilityType.NORMAL)

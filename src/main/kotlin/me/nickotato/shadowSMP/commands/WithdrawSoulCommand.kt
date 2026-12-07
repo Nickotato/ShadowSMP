@@ -16,6 +16,11 @@ class WithdrawSoulCommand: CommandExecutor {
             return true
         }
 
+        if (playerData.souls <= 0) {
+            player.sendMessage("§cCannot withdraw below 0 souls")
+            return true
+        }
+
         PlayerManager.changePlayerSouls(player, -1)
         player.inventory.addItem(Soul.create())
         player.sendMessage("§dYou have §b${playerData.souls} §dsouls")
